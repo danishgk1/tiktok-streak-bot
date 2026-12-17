@@ -1,0 +1,25 @@
+services:
+  tiktok-streak:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: tiktok-streak-automation
+    restart: unless-stopped
+    shm_size: "1gb"
+    env_file:
+      - .env
+    environment:
+      - NODE_ENV=production
+      - TZ=Asia/Jakarta
+      - DATA_DIR=/app/data
+      - PLAYWRIGHT_HEADLESS=true
+    ports:
+      - "3000:3000"
+    volumes:
+      # Volume persisten untuk SQLite DB (streak.db), session terenkripsi, dan screenshots debug
+      - ./data:/app/data
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
